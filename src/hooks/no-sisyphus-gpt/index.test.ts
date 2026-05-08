@@ -100,6 +100,25 @@ describe("no-sisyphus-gpt hook", () => {
     expect(output.message.agent).toBeUndefined()
   })
 
+  test("does not show toast for gpt5.5 model aliases (native Sisyphus support)", async () => {
+    // given - sisyphus with a provider using a compact GPT-5.5 alias
+    const showToast = spyOn({ fn: async () => ({}) }, "fn")
+    const hook = createNoSisyphusGptHook(createHookContext(showToast))
+
+    const output = createOutput()
+
+    // when - chat.message runs with gpt5.5
+    await hook["chat.message"]?.({
+      sessionID: "ses_gpt55_alias",
+      agent: SISYPHUS_DISPLAY,
+      model: { providerID: "openai", modelID: "gpt5.5" },
+    }, output)
+
+    // then - no toast, agent NOT switched to Hephaestus
+    expect(showToast).toHaveBeenCalledTimes(0)
+    expect(output.message.agent).toBeUndefined()
+  })
+
   test("sets medium variant for gpt-5.5 model when native Sisyphus support is used", async () => {
     // given - sisyphus with gpt-5.5 model and no selected variant
     const showToast = spyOn({ fn: async () => ({}) }, "fn")

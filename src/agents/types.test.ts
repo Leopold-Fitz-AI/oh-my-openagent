@@ -13,6 +13,8 @@ describe("isGptNativeSisyphusModel", () => {
     expect(isGptNativeSisyphusModel("openai/gpt-5-4")).toBe(true);
     expect(isGptNativeSisyphusModel("openai/gpt-5.5")).toBe(true);
     expect(isGptNativeSisyphusModel("openai/gpt-5-5")).toBe(true);
+    expect(isGptNativeSisyphusModel("openai/gpt5.5")).toBe(true);
+    expect(isGptNativeSisyphusModel("openai/gpt5-5")).toBe(true);
     expect(isGptNativeSisyphusModel("openai/gpt-5.9")).toBe(true);
     expect(isGptNativeSisyphusModel("openai/gpt-5-9")).toBe(true);
     expect(isGptNativeSisyphusModel("openai/gpt-5.10")).toBe(true);
